@@ -422,14 +422,17 @@ achievement(
     id = 584163,
     badge = "716059",
     trigger =   once(
-                  game_mode_selected() == game_mode_adventure &&
-                  level_selected() == 11 &&
-                  prev(current_game_state() != game_state_in_level_gameplay) &&
-                  current_game_state() == game_state_in_level_gameplay
+                    game_mode_selected() == game_mode_adventure &&
+                    level_selected() == 11 &&
+                    prev(
+                        current_game_state() == game_state_level_select ||
+                        current_game_state() == game_state_cutscene
+                    ) &&
+                    current_game_state() == game_state_in_level_gameplay
                 ) &&
                 never(current_game_state() == game_state_level_select) && 
                 never(current_health() < 5) &&
-                prev(current_game_state() != game_state_level_win) && 
+                prev(current_game_state() == game_state_in_level_gameplay) && 
                 trigger_when(current_game_state() == game_state_level_win)
 )
 
@@ -443,12 +446,15 @@ achievement(
         once(
             game_mode_selected() == game_mode_adventure && 
             level_selected() == 22 && 
-            prev(current_game_state() != game_state_in_level_gameplay) &&
+            prev(
+                    current_game_state() == game_state_level_select ||
+                    current_game_state() == game_state_cutscene
+                ) &&
             current_game_state() == game_state_in_level_gameplay
         ) && 
         never(current_game_state() == game_state_level_select) &&
         never(counter_saved_lemurs_foosa_lair() < prev(counter_saved_lemurs_foosa_lair())) &&
-        prev(current_game_state() != game_state_level_win) && 
+        prev(current_game_state() == game_state_in_level_gameplay) && 
         trigger_when(current_game_state() == game_state_level_win) 
 )
 
