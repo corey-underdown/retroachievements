@@ -291,12 +291,12 @@ function achievement_complete_stealth_level_without_alerting_guard(achievement_t
     trigger =   once(
                     game_mode_selected() == game_mode_adventure && 
                     level_selected() == level_id && 
-                    prev(current_game_state() == game_state_cutscene) &&
+                    prev(current_game_state() == game_state_cutscene || current_game_state() == game_state_level_select) &&
                     current_game_state() == game_state_in_level_gameplay
                 ) && 
                 never(current_game_state() == 12) &&
                 never(guard_alert_level() < 5) &&
-                prev(current_game_state() != game_state_level_win) &&
+                prev(current_game_state() == game_state_in_level_gameplay) &&
                 trigger_when(
                     current_game_state() == game_state_level_win
                 )
@@ -414,7 +414,6 @@ achievement_beat_character_time_in_bonus_stage(
     "716056"
 )
 
-
 achievement(
     title = "Original King Julien", 
     points = 10,
@@ -458,15 +457,39 @@ achievement(
         trigger_when(current_game_state() == game_state_level_win) 
 )
 
+function leaderboard_bonus_stage_start(level_id) => game_mode_selected() == game_mode_bonus &&
+    level_selected() == level_id &&
+    prev(current_game_state() == game_state_level_select || current_game_state() == game_state_cutscene) &&
+    current_game_state() == game_state_in_level_gameplay
 
+function leaderboard_bonus_stage_cancel(level_id) => game_mode_selected() != game_mode_bonus ||
+    level_selected() != level_id ||
+    current_game_state() == game_state_level_select ||
+    current_game_state() == game_state_gamemode_select ||
+    current_game_state() == game_state_dead
 
+function leaderboard_bonus_stage_submit(level_id) => game_mode_selected() == game_mode_bonus &&
+    level_selected() == level_id &&
+    prev(current_game_state()) == game_state_in_level_gameplay &&
+    current_game_state() == game_state_level_win
 
+function leaderboard_bonus_stage_time(title, level_id) {
+    leaderboard(
+        title = "Bonus stage: " + title,
+        description = "Complete the bonus level \"" + title + "\" as fast as possible",
+        start = leaderboard_bonus_stage_start(level_id),
+        cancel = leaderboard_bonus_stage_cancel(level_id),
+        submit = leaderboard_bonus_stage_submit(level_id),
+        value = measured(repeated(2147483647, always_true())),
+        format = "FRAMES",
+        lower_is_better = true
+    )
+}
 
-
-
-
-
-
-
-
-
+leaderboard_bonus_stage_time("Marty's Crawl", 0)
+leaderboard_bonus_stage_time("Operation: Zoo Askew", 1)
+leaderboard_bonus_stage_time("Operation: Ship Sneak", 2)
+leaderboard_bonus_stage_time("Melman's Sneeze Jump", 4)
+leaderboard_bonus_stage_time("Alex's Claws", 5)
+leaderboard_bonus_stage_time("Gloria's Dive", 6)
+leaderboard_bonus_stage_time("Alex's Claw Climb", 7)
