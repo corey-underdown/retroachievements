@@ -473,10 +473,11 @@ function leaderboard_bonus_stage_submit(level_id) => game_mode_selected() == gam
     prev(current_game_state()) == game_state_in_level_gameplay &&
     current_game_state() == game_state_level_win
 
-function leaderboard_bonus_stage_time(title, level_id) {
+function leaderboard_bonus_stage_time(title, level_id, leaderboard_id) {
     leaderboard(
         title = "Bonus stage: " + title,
         description = "Complete the bonus level \"" + title + "\" as fast as possible",
+        id = leaderboard_id,
         start = leaderboard_bonus_stage_start(level_id),
         cancel = leaderboard_bonus_stage_cancel(level_id),
         submit = leaderboard_bonus_stage_submit(level_id),
@@ -486,10 +487,10 @@ function leaderboard_bonus_stage_time(title, level_id) {
     )
 }
 
-leaderboard_bonus_stage_time("Marty's Crawl", 0)
-leaderboard_bonus_stage_time("Operation: Zoo Askew", 1)
-leaderboard_bonus_stage_time("Operation: Ship Sneak", 2)
-leaderboard_bonus_stage_time("Melman's Sneeze Jump", 4)
-leaderboard_bonus_stage_time("Alex's Claws", 5)
-leaderboard_bonus_stage_time("Gloria's Dive", 6)
-leaderboard_bonus_stage_time("Alex's Claw Climb", 7)
+leaderboard_bonus_stage_time("Marty's Crawl", 0, 180609)
+leaderboard_bonus_stage_time("Operation: Zoo Askew", 1, 180610)
+leaderboard_bonus_stage_time("Operation: Ship Sneak", 2, 180611)
+leaderboard_bonus_stage_time("Melman's Sneeze Jump", 4, 180612)
+leaderboard_bonus_stage_time("Alex's Claws", 5, 180613)
+leaderboard_bonus_stage_time("Gloria's Dive", 6, 180614)
+leaderboard_bonus_stage_time("Alex's Claw Climb", 7, 180615)
