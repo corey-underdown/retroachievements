@@ -260,7 +260,7 @@ function achievement_collect_all_level_coins(achievement_title, desc, level_id, 
     badge = badge_id,
     trigger =  
                 game_mode_selected() == game_mode_adventure && 
-                level_selected() == level_id && 
+                __ornext(current_game_state() == game_state_level_select || current_game_state() == game_state_cutscene) &&
                 prev(level_coin_count_byte < total_coins) && 
                 level_coin_count_byte >= total_coins
     )
@@ -457,25 +457,24 @@ achievement(
         trigger_when(current_game_state() == game_state_level_win) 
 )
 
-function leaderboard_bonus_stage_start(level_id) => game_mode_selected() == game_mode_bonus &&
+function leaderboard_bonus_stage_start(level_id) => 
+    game_mode_selected() == game_mode_bonus &&
     level_selected() == level_id &&
-    prev(current_game_state() == game_state_level_select || current_game_state() == game_state_cutscene) &&
+    __ornext(prev(current_game_state()) == game_state_level_select || prev(current_game_state()) == game_state_cutscene)  &&
     current_game_state() == game_state_in_level_gameplay
 
-function leaderboard_bonus_stage_cancel(level_id) => game_mode_selected() != game_mode_bonus ||
-    level_selected() != level_id ||
-    current_game_state() == game_state_level_select ||
+function leaderboard_bonus_stage_cancel(level_id) => 
+    __ornext(current_game_state() == game_state_level_select ||
     current_game_state() == game_state_gamemode_select ||
-    current_game_state() == game_state_dead
+    current_game_state() == game_state_dead)
 
-function leaderboard_bonus_stage_submit(level_id) => game_mode_selected() == game_mode_bonus &&
-    level_selected() == level_id &&
+function leaderboard_bonus_stage_submit(level_id) => 
     prev(current_game_state()) == game_state_in_level_gameplay &&
     current_game_state() == game_state_level_win
 
 function leaderboard_bonus_stage_time(title, level_id, leaderboard_id) {
     leaderboard(
-        title = "Bonus stage: " + title,
+        title = "Bonus Stage: " + title,
         description = "Complete the bonus level \"" + title + "\" as fast as possible",
         id = leaderboard_id,
         start = leaderboard_bonus_stage_start(level_id),
